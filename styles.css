@@ -471,3 +471,73 @@ fieldset.field { min-width: 0; margin: 0; padding: 0; border: 0; }
 @keyframes pop { from { opacity: 0; transform: scale(.2) rotate(-40deg); } to { opacity: 1; transform: none; } }
 @keyframes dot { 0% { box-shadow: 0 0 0 0 rgba(46, 139, 87, .55); } 70%, 100% { box-shadow: 0 0 0 .55rem rgba(46, 139, 87, 0); } }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(199, 31, 110, .45); } 60%, 100% { box-shadow: 0 0 0 .9rem rgba(199, 31, 110, 0); } }
+
+
+/* Subtle premium footer motion */
+@media (prefers-reduced-motion: no-preference) {
+  .foot {
+    isolation: isolate;
+    background-size: 180% 180%;
+    animation: foot-atmosphere 18s ease-in-out infinite alternate;
+  }
+  .foot::before {
+    background-size: 220% 100%;
+    animation: foot-rule-glow 5s ease-in-out infinite;
+  }
+  .foot::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: min(34rem, 85vw);
+    height: min(18rem, 55vw);
+    left: 50%;
+    top: -9rem;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(216, 189, 139, .11), transparent 68%);
+    filter: blur(12px);
+    pointer-events: none;
+    animation: foot-light 9s ease-in-out infinite alternate;
+  }
+  .foot__name {
+    background: linear-gradient(110deg, #c9ad79 15%, #fff0cf 38%, #e4c995 55%, #c9ad79 78%);
+    background-size: 220% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: foot-name-shimmer 8s ease-in-out 1s infinite;
+  }
+  .foot__motto { animation: foot-fade-up 1s ease-out .35s both; }
+  .foot__details { animation: foot-fade-up 1s ease-out .55s both; }
+  .foot__rule { animation: foot-rule-glow 6s ease-in-out 1s infinite; }
+  .foot__phone:hover, .foot__phone:focus-visible {
+    text-shadow: 0 0 14px rgba(228, 201, 149, .55);
+  }
+}
+@keyframes foot-atmosphere {
+  from { background-position: 0% 40%; }
+  to { background-position: 100% 60%; }
+}
+@keyframes foot-rule-glow {
+  0%, 100% { opacity: .55; filter: brightness(.9); }
+  50% { opacity: 1; filter: brightness(1.5); }
+}
+@keyframes foot-light {
+  from { opacity: .55; transform: translateX(-56%) scale(.92); }
+  to { opacity: 1; transform: translateX(-44%) scale(1.08); }
+}
+@keyframes foot-name-shimmer {
+  0%, 15% { background-position: 100% 0; }
+  65%, 100% { background-position: 0% 0; }
+}
+@keyframes foot-fade-up {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foot, .foot::before, .foot::after, .foot__name,
+  .foot__motto, .foot__details, .foot__rule {
+    animation: none !important;
+  }
+}
