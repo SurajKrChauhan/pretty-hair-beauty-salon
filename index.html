@@ -57,6 +57,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
@@ -108,10 +109,17 @@
       <div class="hero__text">
         <p class="status" id="status" data-state="unknown" hidden><span class="status__dot" aria-hidden="true"></span><span id="status-text"></span></p>
         <h1 class="logo">
-          <span class="logo__pretty">Pretty</span>
+          <span class="logo__pretty">Pretty<svg class="spark spark--a" aria-hidden="true"><use href="#i-spark"/></svg><svg class="spark spark--b" aria-hidden="true"><use href="#i-spark"/></svg><svg class="spark spark--c" aria-hidden="true"><use href="#i-spark"/></svg></span>
           <span class="logo__rest">Hair &amp; Beauty Salon</span>
         </h1>
-        <p class="hindi" lang="hi">आपकी सुंदरता, हमारी देखभाल</p>
+        <p class="tagline">
+          <span class="sr-only">Your beauty, our care</span>
+          <span class="tagline__w" style="--i:0" aria-hidden="true">Your</span>
+          <span class="tagline__w" style="--i:1" aria-hidden="true">beauty,</span>
+          <span class="tagline__w" style="--i:2" aria-hidden="true">our</span>
+          <span class="tagline__w" style="--i:3" aria-hidden="true">care</span>
+          <svg class="tagline__heart" aria-hidden="true"><use href="#i-heart"/></svg>
+        </p>
         <p class="hero__deck">A ladies-only salon on MHB Colony Road, Jogeshwari East. Haircuts, hair spa, facials, waxing and bridal makeup, done patiently by Preeti.</p>
         <div class="hero__cta">
           <a class="btn btn--pink" href="#book">Book a visit</a>
@@ -133,6 +141,11 @@
         <div class="art__panel" aria-hidden="true"></div>
         <div class="art__arch"><img src="images/hair-finish.webp" width="900" height="1187" alt="Back view of long, glossy dark brown hair styled in soft waves" fetchpriority="high"></div>
         <div class="art__pill"><img src="images/mirror-corner.webp" width="800" height="1045" alt="Oval mirror and glass shelves at the salon's styling corner"></div>
+        <span class="drift drift--1" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+        <span class="drift drift--2" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+        <span class="drift drift--3" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+        <span class="drift drift--4" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+        <span class="drift drift--5" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
       </div>
     </div>
   </section>

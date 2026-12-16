@@ -167,6 +167,30 @@
     window.open(url, '_blank', 'noopener,noreferrer');
   });
 
+  // ---------- Reveal on scroll ----------
+  // Sections ease in as they come into view. Skipped for people who prefer reduced motion.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll([
+      '.sec__head', '.menu__col', '.rates', '.reviews__top', '.quote', '.shot',
+      '.about__text', '.frame', '.about__note', '.book__side', '.form', '.visit__photo', '.visit__grid > div:last-child', '.map'
+    ].join(','));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach((el) => {
+      const siblings = Array.from(el.parentElement.children).filter((c) => c.matches('.menu__col, .quote, .shot'));
+      const i = siblings.indexOf(el);
+      if (i > -1) el.style.setProperty('--d', (i % 4) * 0.1 + 's');
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+
   // ---------- Footer year ----------
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
