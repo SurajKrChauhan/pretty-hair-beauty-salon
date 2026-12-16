@@ -340,11 +340,56 @@ fieldset.field { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 640px) { .map { aspect-ratio: 4 / 3; } }
 
 /* Footer and mobile dock */
-.foot { padding: 2.5rem 0 6.5rem; background: var(--ivy-deep); color: rgba(251, 240, 237, .8); font-size: .95rem; }
-.foot__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
-.foot p { margin: 0; }
-.foot a { color: var(--paper); }
-@media (min-width: 900px) { .foot { padding-bottom: 2.5rem; } }
+.foot {
+  position: relative; overflow: hidden;
+  padding: 2.35rem 0 6.5rem;
+  background: linear-gradient(135deg, #101914 0%, #18251d 52%, #101914 100%);
+  color: rgba(251, 240, 237, .78); font-size: .95rem;
+}
+.foot::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: min(8rem, 28%);
+  height: 1px; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #d8bd8b, transparent);
+}
+.foot__in {
+  display: grid; justify-items: center; gap: .7rem;
+  text-align: center;
+}
+.foot__brand { display: grid; justify-items: center; gap: .2rem; }
+.foot__name {
+  color: #e4c995; font-family: var(--f-display);
+  font-size: clamp(2.25rem, 7vw, 3rem); line-height: 1;
+  letter-spacing: .015em;
+}
+.foot__title {
+  color: #e4c995; font-size: .68rem; font-weight: 600;
+  letter-spacing: .24em;
+}
+.foot__hindi {
+  margin-top: .2rem; color: rgba(251, 240, 237, .9);
+  font-family: var(--f-hindi); font-size: .95rem;
+}
+.foot__motto {
+  margin-top: .4rem; color: #c5ad83;
+  font-size: .62rem; font-weight: 600; letter-spacing: .16em;
+}
+.foot__motto i { padding: 0 .25rem; color: #e4c995; font-style: normal; }
+.foot__details { display: grid; justify-items: center; gap: .45rem; margin-top: .55rem; }
+.foot__location { color: rgba(251, 240, 237, .7); font-size: .88rem; }
+.foot a { color: #e4c995; text-decoration: none; }
+.foot__phone {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  font-weight: 600; letter-spacing: .035em;
+  transition: color .2s ease, transform .2s ease;
+}
+.foot__phone svg { width: 1rem; height: 1rem; fill: currentColor; }
+.foot__phone:hover { color: #fff0cf; transform: translateY(-1px); }
+.foot__rule {
+  width: min(100%, 25rem); height: 1px; margin-top: .8rem;
+  background: linear-gradient(90deg, transparent, rgba(228, 201, 149, .38), transparent);
+}
+.foot__copyright { margin: 0; color: rgba(251, 240, 237, .54); font-size: .76rem; letter-spacing: .015em; }
+@media (min-width: 900px) { .foot { padding-bottom: 2.35rem; } }
 .dock {
   position: fixed; inset: auto 0 0 0; z-index: 40;
   display: grid; grid-template-columns: 1fr 1.4fr; gap: .6rem;
