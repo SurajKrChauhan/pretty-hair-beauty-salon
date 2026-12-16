@@ -541,3 +541,63 @@ fieldset.field { min-width: 0; margin: 0; padding: 0; border: 0; }
     animation: none !important;
   }
 }
+
+
+/* More visible, but still refined, footer motion */
+.foot::before {
+  width: min(12rem, 42%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f4d99f 22%, #fff0cf 50%, #f4d99f 78%, transparent);
+  box-shadow: 0 0 12px rgba(244, 217, 159, .5);
+}
+.foot__name {
+  color: #f0d49b;
+  text-shadow: 0 0 18px rgba(228, 201, 149, .16);
+}
+.foot__motto { color: #e0c48e; }
+.foot__rule {
+  background: linear-gradient(90deg, transparent, rgba(244, 217, 159, .72), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .foot::before { transform-origin: center; animation: foot-line-pulse 2.8s ease-in-out infinite; }
+  .foot::after {
+    width: min(42rem, 110vw);
+    height: min(23rem, 72vw);
+    top: -10rem;
+    background: radial-gradient(ellipse, rgba(236, 196, 120, .22), rgba(216, 189, 139, .08) 38%, transparent 72%);
+    filter: blur(8px);
+    animation: foot-light-strong 6s ease-in-out infinite alternate;
+  }
+  .foot__name {
+    animation: foot-name-shimmer-strong 4.5s ease-in-out infinite;
+  }
+  .foot__title { animation: foot-title-glow 3s ease-in-out infinite; }
+  .foot__motto { animation: foot-fade-up 1s ease-out .25s both, foot-motto-glow 3.8s ease-in-out 1s infinite; }
+  .foot__phone svg { animation: foot-phone-bob 1.8s ease-in-out infinite; }
+  .foot__phone { transition: color .2s ease, transform .2s ease, text-shadow .2s ease; }
+  .foot__phone:hover { transform: translateY(-3px) scale(1.04); }
+}
+@keyframes foot-line-pulse {
+  0%, 100% { transform: translateX(-50%) scaleX(.62); opacity: .7; }
+  50% { transform: translateX(-50%) scaleX(1.12); opacity: 1; }
+}
+@keyframes foot-light-strong {
+  from { opacity: .55; transform: translateX(-62%) scale(.82); }
+  to { opacity: 1; transform: translateX(-38%) scale(1.18); }
+}
+@keyframes foot-name-shimmer-strong {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(244, 217, 159, .15)); transform: translateY(0); }
+  50% { filter: drop-shadow(0 0 13px rgba(244, 217, 159, .65)); transform: translateY(-2px); }
+}
+@keyframes foot-title-glow {
+  0%, 100% { text-shadow: 0 0 0 rgba(244, 217, 159, 0); }
+  50% { text-shadow: 0 0 10px rgba(244, 217, 159, .65); }
+}
+@keyframes foot-motto-glow {
+  0%, 100% { text-shadow: 0 0 0 rgba(244, 217, 159, 0); }
+  50% { text-shadow: 0 0 9px rgba(244, 217, 159, .45); }
+}
+@keyframes foot-phone-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
