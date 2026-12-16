@@ -276,40 +276,62 @@
     </div>
   </section>
 
-  <!-- Gallery -->
-  <section class="sec gallery" id="gallery">
+  <!-- Nail art gallery -->
+  <section class="sec nail-gallery" id="gallery">
     <div class="wrap">
-      <div class="gallery__top">
-        <div class="sec__head">
-          <h2>Inside the salon</h2>
-          <p>A small, calm space with ivy walls, an oval mirror and a reclining wash chair.</p>
-        </div>
-        <div class="ctrls">
-          <button class="ctrl" type="button" id="gal-prev" aria-label="Previous photos"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-          <button class="ctrl" type="button" id="gal-next" aria-label="Next photos"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
-        </div>
+      <div class="sec__head">
+        <p class="eyebrow">A little extra pretty</p>
+        <h2>Nail art &amp; transformations</h2>
+        <p>From a natural finish to a fresh manicure, explore a few looks from the salon.</p>
       </div>
 
-      <div class="strip" id="strip" tabindex="0" aria-label="Salon photos">
-        <figure class="shot">
-          <button type="button" data-full="images/hair-finish.webp" data-cap="A finished look: long hair with soft waves and a glossy shine"><img src="images/hair-finish.webp" width="900" height="1187" loading="lazy" alt="Back view of long, glossy dark brown hair styled in soft waves"></button>
-          <figcaption>Glossy brown waves<small>A finished look from the chair.</small></figcaption>
+      <article class="nail-before-after">
+        <div class="nail-before-after__copy">
+          <span class="nail-kicker">The transformation</span>
+          <h3>Before &amp; after</h3>
+          <p>A simple, clean natural look transformed with a glossy red manicure.</p>
+        </div>
+        <button class="nail-photo nail-photo--comparison" type="button"
+          data-full="images/nails-before-after.webp"
+          data-cap="Before and after: natural nails finished with a glossy red manicure">
+          <img src="images/nails-before-after.webp" width="394" height="700" loading="lazy"
+            alt="Before and after manicure comparison, showing natural nails above and glossy red nail polish below">
+          <span class="nail-photo__hint">View transformation</span>
+        </button>
+      </article>
+
+      <div class="nail-gallery__heading">
+        <div>
+          <span class="nail-kicker">More from the nail desk</span>
+          <h3>Recent nail looks</h3>
+        </div>
+        <p>Soft pinks, elegant tips and rich berry tones.</p>
+      </div>
+
+      <div class="nail-grid">
+        <figure class="nail-card">
+          <button class="nail-photo" type="button" data-full="images/nails-french-burgundy.webp"
+            data-cap="Soft pink nails with elegant burgundy French tips">
+            <img src="images/nails-french-burgundy.webp" width="420" height="560" loading="lazy"
+              alt="Almond-shaped soft pink nails with deep burgundy French tips">
+          </button>
+          <figcaption><strong>Burgundy French tips</strong><span>Soft pink with a rich berry finish</span></figcaption>
         </figure>
-        <figure class="shot">
-          <button type="button" data-full="images/mirror-corner.webp" data-cap="The styling corner with an oval mirror and glass shelves"><img src="images/mirror-corner.webp" width="800" height="1045" loading="lazy" alt="Oval mirror, glass shelves with flowers and a pretty girl frame"></button>
-          <figcaption>Styling corner<small>Oval mirror, glass shelves and a pink flower pot.</small></figcaption>
+        <figure class="nail-card">
+          <button class="nail-photo" type="button" data-full="images/nails-pink-almond.webp"
+            data-cap="Glossy baby-pink almond nails">
+            <img src="images/nails-pink-almond.webp" width="420" height="560" loading="lazy"
+              alt="Glossy baby-pink almond-shaped manicure">
+          </button>
+          <figcaption><strong>Pretty in pink</strong><span>A glossy, soft-pink almond look</span></figcaption>
         </figure>
-        <figure class="shot">
-          <button type="button" data-full="images/wash-station.webp" data-cap="The reclining wash chair used for hair wash and spa treatments"><img src="images/wash-station.webp" width="800" height="1056" loading="lazy" alt="Reclining hair wash chair with a black basin against an ivy-leaf wall"></button>
-          <figcaption>Wash station<small>A reclining chair for hair wash and spa.</small></figcaption>
-        </figure>
-        <figure class="shot">
-          <button type="button" data-full="images/product-shelf.webp" data-cap="Shelves of hair spa, shampoo and colour products, with pink wax heaters"><img src="images/product-shelf.webp" width="800" height="1047" loading="lazy" alt="Wall shelves with hair care products, books and two pink wax heaters"></button>
-          <figcaption>Product shelf<small>Hair spa, shampoo and colour products, plus the wax heaters.</small></figcaption>
-        </figure>
-        <figure class="shot">
-          <button type="button" data-full="images/storefront.webp" data-cap="Look for the pink Pretty sign above the door"><img src="images/storefront.webp" width="800" height="972" loading="lazy" alt="Pretty Hair and Beauty Salon shopfront with a pink sign reading Only For Ladies"></button>
-          <figcaption>Find us<small>Look for the pink Pretty sign above the door.</small></figcaption>
+        <figure class="nail-card">
+          <button class="nail-photo" type="button" data-full="images/nails-pink-red-french.webp"
+            data-cap="Natural pink nails finished with fine red French tips">
+            <img src="images/nails-pink-red-french.webp" width="420" height="560" loading="lazy"
+              alt="Short natural-pink nails with delicate bright-red French tips">
+          </button>
+          <figcaption><strong>Red micro French</strong><span>A subtle pop of colour</span></figcaption>
         </figure>
       </div>
     </div>
