@@ -94,13 +94,14 @@
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
   const lbCap = document.getElementById('lb-cap');
-  const shots = Array.from(document.querySelectorAll('.shot button'));
+  const shots = Array.from(document.querySelectorAll('.shot button, .nail-photo'));
   let current = 0;
   const show = (i) => {
     current = (i + shots.length) % shots.length;
     const btn = shots[current];
     lbImg.src = btn.dataset.full;
-    lbImg.alt = btn.querySelector('img').alt;
+    const thumb = btn.querySelector('img');
+    lbImg.alt = thumb ? thumb.alt : (btn.dataset.cap || 'Nail art photo');
     lbCap.textContent = btn.dataset.cap || '';
   };
   shots.forEach((btn, i) => btn.addEventListener('click', () => {
