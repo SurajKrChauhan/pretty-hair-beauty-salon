@@ -356,6 +356,13 @@ fieldset.field { min-width: 0; margin: 0; padding: 0; border: 0; }
   text-align: center;
 }
 .foot__brand { display: grid; justify-items: center; gap: .2rem; }
+.foot__phone { transition: none; }
+.foot__phone:hover, .foot__phone:focus-visible {
+  color: #e4c995;
+  transform: none;
+  text-shadow: none;
+}
+
 .foot__name {
   color: #e4c995; font-family: var(--f-display);
   font-size: clamp(2.25rem, 7vw, 3rem); line-height: 1;
