@@ -573,3 +573,13 @@ fieldset.field { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (prefers-reduced-motion: reduce) {
   .nail-photo img { transition: none; }
 }
+
+/* Lightweight three-photo strip used by the nail gallery */
+.nail-sprite {
+  display: block; width: 100%; height: 100%; min-height: 220px;
+  background-image: url('images/nail-gallery-sprite.webp');
+  background-repeat: no-repeat; background-size: 300% 100%;
+}
+.nail-sprite--burgundy { background-position: 0 50%; }
+.nail-sprite--pink { background-position: 50% 50%; }
+.nail-sprite--red { background-position: 100% 50%; }
